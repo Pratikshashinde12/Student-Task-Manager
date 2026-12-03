@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block  content %}
+
+<h2>Add Task</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Task Name</label>
+        <input type="text" class="form-control" name="task_name" required>
+    </div>
+
+    <div class="col md-3">
+        <label> Due Date</label>
+        <input type="date" class="form-control" name="due_date" required>
+    </div>
+
+    <div class="mb-3">
+        <label> Task Description</label>
+        <textarea class="form-control" name="task_description" rows="4" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Maximum Marks</label>
+        <input type="number" class="form-control" name="maximum_marks" required>
+    </div>   
+        <!-- Save the task to the database -->
+        <button type="submit" class="btn btn-primary mt-4">Save Task</button>
+</form>
+
+{% endblock %}

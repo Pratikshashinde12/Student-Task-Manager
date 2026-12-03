@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="text-muted mb-0">
+        Welcome back{% if session.get('full_name') %}, {{ session.get('full_name') }}{% endif %} — Student Task Manager
+    </p>
+</div>
+
+<!-- Middle Stat Cards: Red, Blue, Yellow, Green -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body">
+                <div class="small text-uppercase fw-semibold mb-1">Total Students</div>
+                <div class="fs-2 fw-bold mb-2">{{ total_students }}</div>
+                <a href="{{ url_for('students') }}" class="small text-white text-decoration-none">View students &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <div class="small text-uppercase fw-semibold mb-1">Total Tasks</div>
+                <div class="fs-2 fw-bold mb-2">{{ total_tasks }}</div>
+                <a href="{{ url_for('tasks') }}" class="small text-white text-decoration-none">View tasks &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card text-dark bg-warning h-100">
+            <div class="card-body">
+                <div class="small text-uppercase fw-semibold mb-1">Attendance Records</div>
+                <div class="fs-2 fw-bold mb-2">{{ total_attendance }}</div>
+                <a href="{{ url_for('attendance_report') }}" class="small text-dark text-decoration-none">Attendance report &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <div class="small text-uppercase fw-semibold mb-1">Task Assignments</div>
+                <div class="fs-2 fw-bold mb-2">{{ total_assignments }}</div>
+                <a href="{{ url_for('student_tasks') }}" class="small text-white text-decoration-none">Assignment report &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Overview Card -->
+<div class="card border">
+    <div class="card-body">
+        <h2 class="h5 mb-2">Student Task Manager</h2>
+        <p class="text-muted mb-0">
+            Flask + MySQL backend application for managing students, tasks, attendance logs, and assignment submissions.
+        </p>
+    </div>
+</div>
+{% endblock %}
