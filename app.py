@@ -102,7 +102,7 @@ def add_student():
         first_name = request.form['first_name']
         last_name = request.form['last_name']
         gender = request.form['gender']
-        mobile_no = request.form['mobile_no']
+        mobile_number = request.form['mobile_no']
         email = request.form['email']
         course_name = request.form['course_name']
 
@@ -111,11 +111,11 @@ def add_student():
         
         query = """
             INSERT INTO students
-            (first_name, last_name, gender, mobile_no, email, course_name, admission_date)
+            (first_name, last_name, gender, mobile_number, email, course_name, admission_date)
             values (%s, %s, %s, %s, %s, %s, CURDATE())
         """
     
-        cursor.execute(query, (first_name, last_name, gender, mobile_no, email, course_name))
+        cursor.execute(query, (first_name, last_name, gender, mobile_number, email, course_name))
         connection.commit()
         
         cursor.close()
@@ -156,19 +156,19 @@ def edit_student(student_id):
         first_name = request.form['first_name']
         last_name = request.form['last_name']
         gender = request.form['gender']
-        mobile_no = request.form['mobile_no']
+        mobile_number = request.form['mobile_number']
         email = request.form['email']
         course_name = request.form['course_name']
 
         # SQL update query
         query = """
             UPDATE students
-            SET first_name=%s, last_name=%s, gender=%s, mobile_no=%s, email=%s, course_name=%s
+            SET first_name=%s, last_name=%s, gender=%s, mobile_number=%s, email=%s, course_name=%s
             WHERE student_id=%s
         """
 
         # Execute query
-        cursor.execute(query, (first_name, last_name, gender, mobile_no, email, course_name, student_id))
+        cursor.execute(query, (first_name, last_name, gender, mobile_number, email, course_name, student_id))
 
         # Save Changes
         connection.commit()
